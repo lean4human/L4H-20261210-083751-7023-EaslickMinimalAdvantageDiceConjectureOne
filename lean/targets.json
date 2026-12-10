@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083751-7023-EaslickMinimalAdvantageDiceConjectureOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 3$, let $\\mathcal D_n$ be the set of nondecreasing $n$-tuples with entries in $\\{1,\\ldots,n\\}$. Repeated face values are allowed, and the standard die $(1,\\ldots,n)$ is included. For $d,e\\in\\mathcal D_n$, write\n$$p(d,e)=\\frac{1}{n^2}\\sum_{i=1}^n\\sum_{j=1}^n\\mathbf{1}_{\\{d_i>e_j\\}}.$$\nLet $m_n$ be the least attainable value of $p(d,e)$ strictly greater than $1/2$. Form the directed graph $G_n$ on $\\mathcal D_n$ with an edge $d\\to e$ exactly when $p(d,e)=m_n$. Thus each directed cycle represents a cycle of dice with uniform and minimal winning advantage. A cycle of length $k\\ge 3$ uses $k$ distinct dice, with an edge from each die to the next, including from the last to the first.\n\nWrite $S(n)$ for the assertion that $G_n$ contains a cycle of length $n$ and has no cycle of length greater than $n$. Prove that $6$ is the largest $n\\ge 3$ for which $S(n)$ holds, i.e.\n$$S(6)\\quad\\text{and}\\quad \\forall n\\ge 7,\\ \\neg S(n).$$",
+          "title": "Easlick's Conjecture 1 on maximum cycles of minimal winning advantage among dice",
+          "value": "This conjecture identifies the exceptional face count at which the longest cycle under the least strict winning probability has length equal to the number of faces. It connects a local probability condition with a global bound on directed cycles."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，令 $\\mathcal D_n$ 为所有元素属于 $\\{1,\\ldots,n\\}$ 的非降序 $n$ 元组构成的集合。骰子面值允许重复，标准骰子 $(1,\\ldots,n)$ 也包含在内。对于 $d,e\\in\\mathcal D_n$，记\n$$p(d,e)=\\frac{1}{n^2}\\sum_{i=1}^n\\sum_{j=1}^n\\mathbf{1}_{\\{d_i>e_j\\}}.$$\n令 $m_n$ 为所有严格大于 $1/2$ 的可达到的 $p(d,e)$ 值中的最小值。在 $\\mathcal D_n$ 上构造有向图 $G_n$，当且仅当 $p(d,e)=m_n$ 时存在有向边 $d\\to e$。于是每个有向环都对应一组具有相同且最小获胜优势的非传递骰子。长度为 $k\\ge 3$ 的环由 $k$ 个两两不同的骰子组成，相邻骰子之间均有有向边，最后一个骰子也有指向第一个骰子的边。\n\n记 $S(n)$ 为如下断言：$G_n$ 中存在长度为 $n$ 的环，并且不存在长度大于 $n$ 的环。证明使 $S(n)$ 成立的最大整数 $n\\ge 3$ 为 $6$，即\n$$S(6)\\quad\\text{且}\\quad \\forall n\\ge 7,\\ \\neg S(n).$$",
+          "title": "Easlick 猜想 1（骰子最小获胜优势有向环的最大长度）",
+          "value": "该猜想刻画最小严格获胜概率所定义的有向图中，最长环长度恰等于骰子面数的最大例外面数，联系局部概率条件与有向环的全局长度界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Terry Easlick"
+        ],
+        "locator": "Section 3, Conjecture 1, printed and PDF p. 7. Definitions 1–2 and Example 1, pp. 1–2, specify the dice and minimal winning advantage. Theorem 1, pp. 3–6, proves the six-face case.",
+        "path": "README.md",
+        "prior_credit": "Easlick proves the six-face maximum in Theorem 1 and supplies longer cycles for 7 through 10 faces in Section 3. TrureTuring proves the full original Conjecture 1 in the fixed declaration cited above, with an unbounded construction for all n≥7.",
+        "revision": "0baefc8d8d8228942b1765c4769a0d9f40b441fc",
+        "sha256": "e8b59d363de2614c1c332bd0ab1d75375834b410ceeac82e26b0ffc740ddc1ca"
+      },
+      "state": "preparing",
+      "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
+    }
+  }
 }
