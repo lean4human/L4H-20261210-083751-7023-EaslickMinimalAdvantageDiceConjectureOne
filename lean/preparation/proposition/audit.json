@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints of the label range are inclusive. The source starts at three faces and the target compares candidate maxima from six upwards.",
+      "clause": "valid-dice",
+      "conclusion": "The Lean predicate selects exactly the vertices used in Easlick’s graph, including the standard die.",
+      "definitions": "List length, weak ordering and elementwise label bounds characterize the canonical sorted representatives of dice.",
+      "dependencies": "The definition uses Mathlib list ordering and natural numbers with no imported problem-specific predicate.",
+      "hypotheses": "The allowed labels are the integers from one through the number of faces. Weak sorting permits repeated labels.",
+      "nonvacuity": "The ascending list of all eligible labels is a legal die. Constant lists with eligible labels are also legal.",
+      "quantifiers": "For each face count in the source domain, the vertices range over all legal lists of that length.",
+      "scope_and_credit": "Easlick gives the dice convention in Definition One and explicitly includes the standard die in Example One on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie contributes zero to the count and remains among the equally probable outcomes. Repeated labels keep their multiplicity.",
+      "clause": "win-probability",
+      "conclusion": "The rational quotient is the probability that the first die strictly beats the second die.",
+      "definitions": "The indicator counts one exactly when the first face exceeds the second. The denominator is the product of the two list lengths.",
+      "dependencies": "The two finite index types encode the product sample space, and the division is exact rational division.",
+      "hypotheses": "The operands are valid dice with the same positive face count in all graph comparisons, and the fair rolls are independent.",
+      "nonvacuity": "The denominator is positive in the source domain. A die showing only the highest label always beats one showing only the lowest.",
+      "quantifiers": "The double sum ranges over all ordered pairs of face indices, with each index occurrence counted separately.",
+      "scope_and_credit": "The introduction specifies the roll convention, and equations Three and Four give the strict index count on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with one half is excluded. Multiple ordered pairs may attain the same minimum.",
+      "clause": "attained-minimum",
+      "conclusion": "The conjunction characterizes the unique least attained winning probability above one half.",
+      "definitions": "Lean requires an attaining pair, strict inequality above one half, and a lower bound on all attained values above that threshold.",
+      "dependencies": "The minimum uses the previous validity and probability definitions. The paper’s parity formula gives the value of this minimum.",
+      "hypotheses": "The witness and competing pairs use the same fixed face count. Only probabilities strictly above one half are eligible.",
+      "nonvacuity": "Easlick gives attaining pairs for both parities on page two. The legal dice are finite and the eligible winning values are nonempty.",
+      "quantifiers": "Existence ranges over ordered pairs of legal dice and minimality compares the candidate to every such pair above one half.",
+      "scope_and_credit": "Easlick introduces the least attained probability on page two and uses it in Definition Two to define minimal uniform advantage.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping two face indices exchanges wins and losses of a die against itself, so loops are absent. Opposite edges also cannot coexist.",
+      "clause": "directed-edge",
+      "conclusion": "The first die beats the second with the least admissible winning probability, giving the orientation in the paper.",
+      "definitions": "The edge predicate requires two legal endpoints and tests their actual probability against the attained-minimum predicate.",
+      "dependencies": "Only the local validity, probability and minimum predicates are needed for the adjacency relation.",
+      "hypotheses": "Both endpoints have the given face count and legal labels. The minimum predicate implies a winning probability above one half.",
+      "nonvacuity": "An attaining pair exists for each permitted face count and its probability makes it an edge.",
+      "quantifiers": "The edge rule applies to every ordered pair of dice, from the first die to the second.",
+      "scope_and_credit": "The edge-set paragraph following equations Three and Four on page three fixes this orientation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition Two starts at length three. The Lean definition uses a nonempty list, and all lengths queried by the conjecture are at least six. The strict threshold also rules out loops and pairs of opposite edges.",
+      "clause": "simple-closed-cycle",
+      "conclusion": "Each witness exactly represents a simple directed cycle with uniform and minimal winning advantage, and each such cycle has a list witness.",
+      "definitions": "Nodup enforces distinct dice. Appending the head makes the closing pair adjacent in the ordered chain.",
+      "dependencies": "Mathlib list distinctness and chain predicates apply to the previously defined minimum-probability edge relation.",
+      "hypotheses": "The list is nonempty and every entry is a valid die by its incident edge. The conjecture queries only lengths at least six.",
+      "nonvacuity": "The six-face witness in Theorem One gives a closed cycle of six distinct dice and shows that the predicate can be met.",
+      "quantifiers": "For each relevant face count and length, the existential list has the prescribed length and every successor pair is tested.",
+      "scope_and_credit": "Easlick’s Definition Two on page two requires distinct vertices and sets the last vertex’s successor to the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper-bound quantifier starts at the successor length and has no finite search cutoff.",
+      "clause": "exact-maximum",
+      "conclusion": "The two obligations characterize attainment of a maximum cycle length equal to the number of faces.",
+      "definitions": "The predicate conjoins existence at the specified length with absence of all longer cycles in the same graph.",
+      "dependencies": "The expression uses the cycle predicate and the natural order on lengths, with no maximum convention for an empty set.",
+      "hypotheses": "Both conjuncts use the same face count and attained-minimum adjacency on simple cycles.",
+      "nonvacuity": "A graph with no cycles fails the existence conjunct. The six-face instance has a witness in Easlick’s Theorem One.",
+      "quantifiers": "For each relevant face count, a cycle of exactly that length must exist and every greater natural length is excluded.",
+      "scope_and_credit": "Conjecture One asks about maximum length, and Theorem One illustrates the interpretation by establishing the six-face maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Smaller qualifying counts would have no effect on this maximum. Their exclusion is part of Easlick’s separate smallest-value result.",
+      "clause": "largest-face-count",
+      "conclusion": "The positive conjunction asserts the exact largest qualifying value claimed by the original conjecture.",
+      "definitions": "The largest value is expressed by membership at six and exclusion of every strictly larger natural number.",
+      "dependencies": "The frozen proposition uses the local exact-maximum predicate. The fixed upstream theorem proves the same conjunction.",
+      "hypotheses": "Six belongs to the permitted domain and seven is the first strictly larger natural face count.",
+      "nonvacuity": "The six-face conjunct ensures a qualifying count exists. The second conjunct applies to both parities without a cutoff.",
+      "quantifiers": "The proposition has a fixed assertion at six faces and universally excludes the analogous equality for every count at least seven.",
+      "scope_and_credit": "Terry Easlick poses the conjecture on page seven and records general openness on page eleven. Trureturing proves the full statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two face values tie, the strict comparison is false and the denominator still counts the outcome.",
+      "clause": "fair-independent-rolls",
+      "conclusion": "The rational quotient is unconditional, with ties in the sample space and only strict wins in the numerator.",
+      "definitions": "The two index types give the product sample space. Its cardinality is the square of the common face count.",
+      "dependencies": "The finite index types and exact rational arithmetic implement the probability directly in the frozen target.",
+      "hypotheses": "Fairness assigns equal weight to each face occurrence, and independence yields the product weight for the two rolls.",
+      "nonvacuity": "The allowed face count is positive, so both dice have faces and the uniform product probability is defined.",
+      "quantifiers": "For each ordered pair of legal dice, every ordered pair of face occurrences has the same weight.",
+      "scope_and_credit": "The introduction on page one states the fair independent roll convention and page two counts all pairs of face indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b06cfbaa53e83a1bc25fa230ff6b646ffbbfcb44448cb23e98dc8f965870487c",
+  "repository": "lean4human/L4H-20261210-083751-7023-EaslickMinimalAdvantageDiceConjectureOne",
+  "reviewer_operation": "site-review-dqTe49m5CrzR827eAJqEvo-r-kUniEzXiV4SjVAA6-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page seven states the full conjecture and page eleven explicitly leaves its general case open. Pages one through three supply the dice, fair independent rolls, attained minimum, edge direction and simple-cycle convention. Lean expresses the attained six-face maximum and excludes every larger candidate without bounding the cycle lengths examined. The three-through-five exclusions in Theorem One concern the separately proved smallest-value result, and the page-ten claims about eleven and twelve faces have independent source locations.",
+  "source_digest": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e",
+  "target_id": "proposition"
+}
