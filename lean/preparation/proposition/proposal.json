@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 3$, let $\\mathcal D_n$ be the set of nondecreasing $n$-tuples with entries in $\\{1,\\ldots,n\\}$. Repeated face values are allowed, and the standard die $(1,\\ldots,n)$ is included.",
+      "id": "valid-dice",
+      "lean_fragment": "def EaslickDice.IsDie (n : ℕ) (d : List ℕ) : Prop :=\n  d.length = n ∧ d.Pairwise (· ≤ ·) ∧ ∀ x ∈ d, 1 ≤ x ∧ x ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$p(d,e)=\\frac{1}{n^2}\\sum_{i=1}^n\\sum_{j=1}^n\\mathbf{1}_{\\{d_i>e_j\\}}.$$",
+      "id": "win-probability",
+      "lean_fragment": "def EaslickDice.indexWinCount (d e : List ℕ) : ℕ :=\n  ∑ i : Fin d.length, ∑ j : Fin e.length, if e[j.val] < d[i.val] then 1 else 0\n\ndef EaslickDice.winProbability (d e : List ℕ) : ℚ :=\n  (EaslickDice.indexWinCount d e : ℚ) / (d.length * e.length : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m_n$ be the least attainable value of $p(d,e)$ strictly greater than $1/2$.",
+      "id": "attained-minimum",
+      "lean_fragment": "def EaslickDice.IsMinimum (n : ℕ) (p : ℚ) : Prop :=\n  (∃ d e, EaslickDice.IsDie n d ∧ EaslickDice.IsDie n e ∧ EaslickDice.winProbability d e = p) ∧\n  1 / 2 < p ∧ ∀ d e, EaslickDice.IsDie n d → EaslickDice.IsDie n e →\n    1 / 2 < EaslickDice.winProbability d e → p ≤ EaslickDice.winProbability d e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the directed graph $G_n$ on $\\mathcal D_n$ with an edge $d\\to e$ exactly when $p(d,e)=m_n$.",
+      "id": "directed-edge",
+      "lean_fragment": "def EaslickDice.Edge (n : ℕ) (d e : List ℕ) : Prop :=\n  EaslickDice.IsDie n d ∧ EaslickDice.IsDie n e ∧ EaslickDice.IsMinimum n (EaslickDice.winProbability d e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle of length $k\\ge 3$ uses $k$ distinct dice, with an edge from each die to the next, including from the last to the first.",
+      "id": "simple-closed-cycle",
+      "lean_fragment": "def EaslickDice.HasCycle (n k : ℕ) : Prop :=\n  ∃ c : List (List ℕ), c.length = k ∧ c.Nodup ∧ c ≠ [] ∧\n    (c ++ [c.head!]).IsChain (EaslickDice.Edge n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S(n)$ for the assertion that $G_n$ contains a cycle of length $n$ and has no cycle of length greater than $n$.",
+      "id": "exact-maximum",
+      "lean_fragment": "def EaslickDice.S (n : ℕ) : Prop :=\n  EaslickDice.HasCycle n n ∧ ∀ k, n < k → ¬ EaslickDice.HasCycle n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $6$ is the largest $n\\ge 3$ for which $S(n)$ holds, i.e.\n$$S(6)\\quad\\text{and}\\quad \\forall n\\ge 7,\\ \\neg S(n).$$",
+      "id": "largest-face-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  EaslickDice.S 6 ∧ ∀ n : ℕ, 7 ≤ n → ¬ EaslickDice.S n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each die has $n$ equally likely faces. Rolls of two competing dice are independent. Only strict wins are counted, and tied outcomes remain in the total of $n^2$ equally likely pairs of face indices.",
+      "id": "fair-independent-rolls",
+      "lean_fragment": "def EaslickDice.indexWinCount (d e : List ℕ) : ℕ :=\n  ∑ i : Fin d.length, ∑ j : Fin e.length, if e[j.val] < d[i.val] then 1 else 0\n\ndef EaslickDice.winProbability (d e : List ℕ) : ℚ :=\n  (EaslickDice.indexWinCount d e : ℚ) / (d.length * e.length : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-600d3bf7737aad62e9ee9fc6b396b112c901a479",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement requires the six-face graph to attain maximum cycle length six. It excludes equality between the maximum cycle length and the face count at every larger face count. Its edges use the least attainable strict-win probability above one half for fair independent rolls, and each cycle consists of distinct dice with a closing edge.",
+      "credit": "Terry Easlick posed Conjecture One, proved the six-face case in Theorem One, and gave longer cycles for seven through ten faces. Trureturing supplied the complete Lean proof.",
+      "motivation": "Easlick asks how the least possible advantage in a single matchup controls the longest directed cycle as the number of faces varies.",
+      "statement": "For every integer $n\\ge 3$, let $\\mathcal D_n$ be the set of nondecreasing $n$-tuples with entries in $\\{1,\\ldots,n\\}$. Repeated face values are allowed, and the standard die $(1,\\ldots,n)$ is included. For $d,e\\in\\mathcal D_n$, write\n$$p(d,e)=\\frac{1}{n^2}\\sum_{i=1}^n\\sum_{j=1}^n\\mathbf{1}_{\\{d_i>e_j\\}}.$$\nLet $m_n$ be the least attainable value of $p(d,e)$ strictly greater than $1/2$. Form the directed graph $G_n$ on $\\mathcal D_n$ with an edge $d\\to e$ exactly when $p(d,e)=m_n$. Thus each directed cycle represents a cycle of dice with uniform and minimal winning advantage. A cycle of length $k\\ge 3$ uses $k$ distinct dice, with an edge from each die to the next, including from the last to the first.\n\nWrite $S(n)$ for the assertion that $G_n$ contains a cycle of length $n$ and has no cycle of length greater than $n$. Prove that $6$ is the largest $n\\ge 3$ for which $S(n)$ holds, i.e.\n$$S(6)\\quad\\text{and}\\quad \\forall n\\ge 7,\\ \\neg S(n).$$",
+      "title": "Easlick's Conjecture 1 on maximum cycles of minimal winning advantage among dice"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求六面骰子的最长环恰为六，并排除任何更大面数下最长环长度恰等于面数的情形。定义采用公平且独立的投掷，以严格超过二分之一的最小可达获胜概率连边，并要求环上骰子互异且首尾相接。",
+      "credit": "Terry Easlick 提出猜想一，在定理一中证明六面情形，并为七至十面给出更长的环。Trureturing 提供完整的 Lean 证明。",
+      "motivation": "Easlick 提问两枚骰子对决时的最小获胜优势如何随骰子面数变化而约束最长有向环。",
+      "statement": "对每个整数 $n\\ge 3$，令 $\\mathcal D_n$ 为所有元素属于 $\\{1,\\ldots,n\\}$ 的非降序 $n$ 元组构成的集合。骰子面值允许重复，标准骰子 $(1,\\ldots,n)$ 也包含在内。对于 $d,e\\in\\mathcal D_n$，记\n$$p(d,e)=\\frac{1}{n^2}\\sum_{i=1}^n\\sum_{j=1}^n\\mathbf{1}_{\\{d_i>e_j\\}}.$$\n令 $m_n$ 为所有严格大于 $1/2$ 的可达到的 $p(d,e)$ 值中的最小值。在 $\\mathcal D_n$ 上构造有向图 $G_n$，当且仅当 $p(d,e)=m_n$ 时存在有向边 $d\\to e$。于是每个有向环都对应一组具有相同且最小获胜优势的非传递骰子。长度为 $k\\ge 3$ 的环由 $k$ 个两两不同的骰子组成，相邻骰子之间均有有向边，最后一个骰子也有指向第一个骰子的边。\n\n记 $S(n)$ 为如下断言：$G_n$ 中存在长度为 $n$ 的环，并且不存在长度大于 $n$ 的环。证明使 $S(n)$ 成立的最大整数 $n\\ge 3$ 为 $6$，即\n$$S(6)\\quad\\text{且}\\quad \\forall n\\ge 7,\\ \\neg S(n).$$",
+      "title": "Easlick 猜想 1（骰子最小获胜优势有向环的最大长度）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083751-7023-EaslickMinimalAdvantageDiceConjectureOne",
+  "review_scope": {
+    "boundary_cases": "A cycle of length six must exist on six faces, and seven faces is the first candidate excluded. Every cycle length queried by the target satisfies the original convention of at least three vertices.",
+    "correspondence": {
+      "conclusion": "At six faces a cycle of length six exists and every longer length is excluded. At every natural face count above six the analogous exact-maximum assertion fails.",
+      "correspondence": "Sorted lists represent dice, rational sums count face indices, the attained minimum defines directed adjacency, and a closed chain of distinct dice represents a simple cycle.",
+      "definitions": "Definition One and Example One fix sorted dice including the standard die. Definition Two fixes strict winning, distinct dice, closure and the attained minimum.",
+      "hypotheses": "Rolls are fair and independent. Each edge uses the least attainable strict-win probability above one half over all valid ordered pairs with the given face count.",
+      "reviewer": "site-review-dqTe49m5CrzR827eAJqEvo-r-kUniEzXiV4SjVAA6-0",
+      "scope": "The frozen target covers the full original conjecture. The eleven-face and twelve-face cycle-existence conjectures on page ten have separate explicit source coordinates.",
+      "source_statement": "Terry Easlick’s Conjecture One in Section Three on page seven asserts that six is the largest face count at least three for which the maximum cycle length equals the number of faces."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its mathematical objects locally. The fixed Trureturing theorem is used by the proposed Solution file.",
+    "domains": "Face counts, labels and cycle lengths are natural numbers. Each roll ranges over face indices, and Lean represents the probabilities as rationals.",
+    "nonvacuity": "The even and odd attaining pairs on page two witness the minimum in the source domain. The six-cycle required by the target supplies a separate existence obligation.",
+    "preparer": "site-publication-600d3bf7737aad62e9ee9fc6b396b112c901a479",
+    "reviewer": "site-review-dqTe49m5CrzR827eAJqEvo-r-kUniEzXiV4SjVAA6-0",
+    "source_sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e",
+    "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Terry Easlick"
+    ],
+    "locator": "Section 3, Conjecture 1, printed and PDF page 7. Definition 1 and Example 1 on page 1 describe the dice. Equation 1 and Definition 2 on page 2 give the least winning probability and the cycle convention. Page 3 defines the directed edges. Theorem 1 on pages 3–6 proves the six-face maximum.",
+    "path": "README.md",
+    "prior_credit": "Terry Easlick posed Conjecture 1, proved the six-face maximum in Theorem 1, and exhibited cycles longer than the face count for seven through ten faces in Section 3 and Appendices G through J. The fixed Trureturing theorem proves the full conjecture. It establishes the six-face maximum and constructs a simple directed cycle longer than the face count for every larger face count.",
+    "revision": "600d3bf7737aad62e9ee9fc6b396b112c901a479",
+    "sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e"
+  },
+  "source_digest": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e",
+  "sources": {
+    "README.md": {
+      "sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef EaslickDice.IsDie (n : ℕ) (d : List ℕ) : Prop :=\n  d.length = n ∧ d.Pairwise (· ≤ ·) ∧ ∀ x ∈ d, 1 ≤ x ∧ x ≤ n\n\ndef EaslickDice.indexWinCount (d e : List ℕ) : ℕ :=\n  ∑ i : Fin d.length, ∑ j : Fin e.length, if e[j.val] < d[i.val] then 1 else 0\n\ndef EaslickDice.winProbability (d e : List ℕ) : ℚ :=\n  (EaslickDice.indexWinCount d e : ℚ) / (d.length * e.length : ℕ)\n\ndef EaslickDice.IsMinimum (n : ℕ) (p : ℚ) : Prop :=\n  (∃ d e, EaslickDice.IsDie n d ∧ EaslickDice.IsDie n e ∧ EaslickDice.winProbability d e = p) ∧\n  1 / 2 < p ∧ ∀ d e, EaslickDice.IsDie n d → EaslickDice.IsDie n e →\n    1 / 2 < EaslickDice.winProbability d e → p ≤ EaslickDice.winProbability d e\n\ndef EaslickDice.Edge (n : ℕ) (d e : List ℕ) : Prop :=\n  EaslickDice.IsDie n d ∧ EaslickDice.IsDie n e ∧ EaslickDice.IsMinimum n (EaslickDice.winProbability d e)\n\ndef EaslickDice.HasCycle (n k : ℕ) : Prop :=\n  ∃ c : List (List ℕ), c.length = k ∧ c.Nodup ∧ c ≠ [] ∧\n    (c ++ [c.head!]).IsChain (EaslickDice.Edge n)\n\ndef EaslickDice.S (n : ℕ) : Prop :=\n  EaslickDice.HasCycle n n ∧ ∀ k, n < k → ¬ EaslickDice.HasCycle n k\n\ndef wishpool_target_prop : Prop :=\n  EaslickDice.S 6 ∧ ∀ n : ℕ, 7 ≤ n → ¬ EaslickDice.S n\n",
+    "state": "preparing",
+    "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
+  },
+  "target_id": "proposition"
+}
