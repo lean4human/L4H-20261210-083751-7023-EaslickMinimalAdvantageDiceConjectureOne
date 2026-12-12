@@ -24,6 +24,30 @@
           "value": "该猜想刻画最小严格获胜概率所定义的有向图中，最长环长度恰等于骰子面数的最大例外面数，联系局部概率条件与有向环的全局长度界。"
         }
       },
+      "review": {
+        "boundary_cases": "A cycle of length six must exist on six faces, and seven faces is the first candidate excluded. Every cycle length queried by the target satisfies the original convention of at least three vertices.",
+        "correspondence": {
+          "conclusion": "At six faces a cycle of length six exists and every longer length is excluded. At every natural face count above six the analogous exact-maximum assertion fails.",
+          "correspondence": "Sorted lists represent dice, rational sums count face indices, the attained minimum defines directed adjacency, and a closed chain of distinct dice represents a simple cycle.",
+          "definitions": "Definition One and Example One fix sorted dice including the standard die. Definition Two fixes strict winning, distinct dice, closure and the attained minimum.",
+          "hypotheses": "Rolls are fair and independent. Each edge uses the least attainable strict-win probability above one half over all valid ordered pairs with the given face count.",
+          "reviewer": "site-review-dqTe49m5CrzR827eAJqEvo-r-kUniEzXiV4SjVAA6-0",
+          "scope": "The frozen target covers the full original conjecture. The eleven-face and twelve-face cycle-existence conjectures on page ten have separate explicit source coordinates.",
+          "source_statement": "Terry Easlick’s Conjecture One in Section Three on page seven asserts that six is the largest face count at least three for which the maximum cycle length equals the number of faces."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its mathematical objects locally. The fixed Trureturing theorem is used by the proposed Solution file.",
+        "domains": "Face counts, labels and cycle lengths are natural numbers. Each roll ranges over face indices, and Lean represents the probabilities as rationals.",
+        "evidence": {
+          "audit_sha256": "8cebbfa50766144c857437530cee11e6d55c53642e5ba388f035ee91a64cacb4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b06cfbaa53e83a1bc25fa230ff6b646ffbbfcb44448cb23e98dc8f965870487c"
+        },
+        "nonvacuity": "The even and odd attaining pairs on page two witness the minimum in the source domain. The six-cycle required by the target supplies a separate existence obligation.",
+        "preparer": "site-publication-600d3bf7737aad62e9ee9fc6b396b112c901a479",
+        "reviewer": "site-review-dqTe49m5CrzR827eAJqEvo-r-kUniEzXiV4SjVAA6-0",
+        "source_sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e",
+        "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
+      },
       "source": {
         "authors": [
           "Terry Easlick"
@@ -34,7 +58,7 @@
         "revision": "600d3bf7737aad62e9ee9fc6b396b112c901a479",
         "sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
     }
   }
