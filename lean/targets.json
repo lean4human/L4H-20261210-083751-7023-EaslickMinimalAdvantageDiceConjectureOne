@@ -28,11 +28,11 @@
         "authors": [
           "Terry Easlick"
         ],
-        "locator": "Section 3, Conjecture 1, printed and PDF p. 7. Definitions 1–2 and Example 1, pp. 1–2, specify the dice and minimal winning advantage. Theorem 1, pp. 3–6, proves the six-face case.",
+        "locator": "Section 3, Conjecture 1, printed and PDF page 7. Definition 1 and Example 1 on page 1 describe the dice. Equation 1 and Definition 2 on page 2 give the least winning probability and the cycle convention. Page 3 defines the directed edges. Theorem 1 on pages 3–6 proves the six-face maximum.",
         "path": "README.md",
-        "prior_credit": "Easlick proves the six-face maximum in Theorem 1 and supplies longer cycles for 7 through 10 faces in Section 3. TrureTuring proves the full original Conjecture 1 in the fixed declaration cited above, with an unbounded construction for all n≥7.",
-        "revision": "0baefc8d8d8228942b1765c4769a0d9f40b441fc",
-        "sha256": "e8b59d363de2614c1c332bd0ab1d75375834b410ceeac82e26b0ffc740ddc1ca"
+        "prior_credit": "Terry Easlick posed Conjecture 1, proved the six-face maximum in Theorem 1, and exhibited cycles longer than the face count for seven through ten faces in Section 3 and Appendices G through J. The fixed Trureturing theorem proves the full conjecture. It establishes the six-face maximum and constructs a simple directed cycle longer than the face count for every larger face count.",
+        "revision": "600d3bf7737aad62e9ee9fc6b396b112c901a479",
+        "sha256": "d8bd731e6e0a53305b0fdb6bd40577e11fcfe8c58cdc51eae0c5a1c0eb10564e"
       },
       "state": "preparing",
       "target_digest": "762b16d1e6302707656c4181496eb5b9f77dc3c4b8f240af4f987ed56f13618f"
